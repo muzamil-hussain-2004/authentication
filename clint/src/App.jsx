@@ -46,7 +46,7 @@ function App() {
       setToken(res.data.token);
       setMsg("Login successful!");
       setPage("quotes");
-      setForm({ id: "", name: "", lastname: "", email: "", password: "" });
+      setForm({ name: "", lastname: "", email: "", password: "" });
     } catch (err) {
       setMsg(err.response?.data?.error || "Login failed");
     }
@@ -60,23 +60,15 @@ function App() {
 
   return (
     <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-blue-200 via-white to-blue-100">
-      <div className="w-full max-w-[320px] mx-auto">
-        <div className="bg-white border-2 border-blue-300 rounded-2xl shadow-2xl px-6 py-8 flex flex-col items-center">
+      <div className="w-full max-w-xs mx-auto">
+        <div className="bg-white border-2 border-blue-300 rounded-2xl shadow-2xl px-8 py-8 flex flex-col items-center">
           <h2 className="text-2xl font-bold text-blue-700 mb-6 tracking-wide">
             {page === "signup" ? "Sign Up" : page === "login" ? "Sign In" : "Motivational Quotes"}
           </h2>
           {page === "signup" && (
             <form onSubmit={handleSignup} className="flex flex-col gap-3 w-full">
               <input
-                className="border border-blue-200 rounded px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-300 transition"
-                name="id"
-                placeholder="ID"
-                value={form.id}
-                onChange={handleChange}
-                required
-              />
-              <input
-                className="border border-blue-200 rounded px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-300 transition"
+                className="border border-blue-200 rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-300 transition"
                 name="name"
                 placeholder="First Name"
                 value={form.name}
@@ -84,7 +76,7 @@ function App() {
                 required
               />
               <input
-                className="border border-blue-200 rounded px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-300 transition"
+                className="border border-blue-200 rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-300 transition"
                 name="lastname"
                 placeholder="Last Name"
                 value={form.lastname}
@@ -92,7 +84,7 @@ function App() {
                 required
               />
               <input
-                className="border border-blue-200 rounded px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-300 transition"
+                className="border border-blue-200 rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-300 transition"
                 name="email"
                 placeholder="Email (@gmail.com)"
                 value={form.email}
@@ -101,7 +93,7 @@ function App() {
                 type="email"
               />
               <input
-                className="border border-blue-200 rounded px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-300 transition"
+                className="border border-blue-200 rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-300 transition"
                 name="password"
                 type="password"
                 placeholder="Password"
@@ -109,11 +101,11 @@ function App() {
                 onChange={handleChange}
                 required
               />
-              <button className="bg-blue-600 text-white rounded py-2 font-semibold hover:bg-blue-700 transition mt-2 text-sm" type="submit">
+              <button className="bg-blue-600 text-white rounded py-2 font-semibold hover:bg-blue-700 transition mt-2" type="submit">
                 Sign Up
               </button>
               <button
-                className="text-blue-600 underline mt-2 text-xs"
+                className="text-blue-600 underline mt-2 text-sm"
                 type="button"
                 onClick={() => { setPage("login"); setMsg(""); }}
               >Already have an account? Sign In</button>
@@ -122,7 +114,7 @@ function App() {
           {page === "login" && (
             <form onSubmit={handleLogin} className="flex flex-col gap-3 w-full">
               <input
-                className="border border-blue-200 rounded px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-300 transition"
+                className="border border-blue-200 rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-300 transition"
                 name="email"
                 placeholder="Email (@gmail.com)"
                 value={form.email}
@@ -131,7 +123,7 @@ function App() {
                 type="email"
               />
               <input
-                className="border border-blue-200 rounded px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-300 transition"
+                className="border border-blue-200 rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-300 transition"
                 name="password"
                 type="password"
                 placeholder="Password"
@@ -139,11 +131,11 @@ function App() {
                 onChange={handleChange}
                 required
               />
-              <button className="bg-blue-600 text-white rounded py-2 font-semibold hover:bg-blue-700 transition mt-2 text-sm" type="submit">
+              <button className="bg-blue-600 text-white rounded py-2 font-semibold hover:bg-blue-700 transition mt-2" type="submit">
                 Sign In
               </button>
               <button
-                className="text-blue-600 underline mt-2 text-xs"
+                className="text-blue-600 underline mt-2 text-sm"
                 type="button"
                 onClick={() => { setPage("signup"); setMsg(""); }}
               >Don't have an account? Sign Up</button>
@@ -153,18 +145,18 @@ function App() {
             <div className="w-full">
               <div className="grid grid-cols-1 gap-4 mb-6">
                 {quotes.map((q, i) => (
-                  <div key={i} className="bg-blue-50 border border-blue-200 rounded-lg p-4 shadow text-blue-800 font-medium italic text-center text-sm">
+                  <div key={i} className="bg-blue-50 border border-blue-200 rounded-lg p-4 shadow text-blue-800 font-medium italic text-center">
                     {q}
                   </div>
                 ))}
               </div>
               <button
-                className="bg-blue-600 text-white rounded py-2 px-6 font-semibold hover:bg-blue-700 transition w-full text-sm"
+                className="bg-blue-600 text-white rounded py-2 px-6 font-semibold hover:bg-blue-700 transition w-full"
                 onClick={handleLogout}
               >Logout</button>
             </div>
           )}
-          <div className="text-red-600 mt-4 min-h-[24px] text-center text-xs">{msg}</div>
+          <div className="text-red-600 mt-4 min-h-[24px] text-center text-sm">{msg}</div>
         </div>
       </div>
     </div>

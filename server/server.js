@@ -26,8 +26,8 @@ user.connect()
 
 // Signup
 app.post('/signup', async (req, res) => {
-    const { id, name, lastname, email, password } = req.body;
-    if (!id || !name || !lastname || !email || !password) {
+    const { name, lastname, email, password } = req.body;
+    if (!name || !lastname || !email || !password) {
         return res.status(400).send({ error: "All fields are required" });
     }
     if (!email.endsWith('@gmail.com')) {
@@ -36,8 +36,8 @@ app.post('/signup', async (req, res) => {
     const hashed = await bcrypt.hash(password, 10);
     try {
         await user.query(
-            'INSERT INTO students (id, name, lastname, email, password) VALUES ($1,$2,$3,$4,$5)',
-            [id, name, lastname, email, hashed]
+            'INSERT INTO students (name, lastname, email, password) VALUES ($1,$2,$3,$4)',
+            [name, lastname, email, hashed]
         );
         res.send({ message: "signup successful" });
     } catch (error) {
